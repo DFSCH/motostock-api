@@ -1,0 +1,13 @@
+# Use this workspace to collaborate
+workspace:
+  id: 2dc3f733-705a-4f07-8c30-aacc286fefa6
+
+localResources:
+  collections:
+    - ../motostock-api/postman/MotoStock · Proyecto final
+
+# Each entry here maps a local resource to one or more corresponding objects in Postman Cloud
+
+cloudResources:
+  collections:
+    ../postman/collections/MotoStock · Proyecto final: 29827e73-a7a8-41e9-b7e8-a6f71416e2de

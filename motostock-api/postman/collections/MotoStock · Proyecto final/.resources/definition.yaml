@@ -1,0 +1,9 @@
+$kind: collection
+description: Primero registra la cuenta, promuévela con npm run admin -- correo y ejecuta login. No incluye credenciales reales.
+variables:
+  base_url: http://localhost:3000/api
+  email: cambia-este-correo@ejemplo.com
+  password: CambiaEstaClave123!
+  token: ""
+  id: ""
+  solicitud_id: ""

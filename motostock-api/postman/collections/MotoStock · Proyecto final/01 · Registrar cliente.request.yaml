@@ -1,0 +1,18 @@
+$kind: http-request
+url: "{{base_url}}/auth/registro"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "nombre": "Estudiante",
+      "email": "{{email}}",
+      "password": "{{password}}"
+    }
+scripts:
+  - type: afterResponse
+    code: pm.test('HTTP 201',()=>pm.response.to.have.status(201));
+    language: text/javascript
+order: 1000

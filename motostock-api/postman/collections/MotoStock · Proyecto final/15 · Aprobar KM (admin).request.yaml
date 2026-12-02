@@ -1,0 +1,20 @@
+$kind: http-request
+url: "{{base_url}}/km-verde/{{solicitud_id}}/validacion"
+method: PATCH
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{token}}
+body:
+  type: json
+  content: |-
+    {
+      "estado": "aprobada",
+      "condicion": "Desgaste moderado",
+      "descuento": 15000,
+      "observaciones": "Repuesto recibido e inspeccionado."
+    }
+scripts:
+  - type: afterResponse
+    code: pm.test('HTTP 200',()=>pm.response.to.have.status(200));
+    language: text/javascript
+order: 15000

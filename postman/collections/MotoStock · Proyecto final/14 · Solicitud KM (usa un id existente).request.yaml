@@ -1,0 +1,22 @@
+$kind: http-request
+url: "{{base_url}}/km-verde"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{token}}
+body:
+  type: json
+  content: |-
+    {
+      "repuesto_usado": "Pastillas usadas",
+      "descripcion": "Desgaste moderado, se entregarán para inspección.",
+      "entrega": "taller",
+      "producto_id": 1
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('HTTP 201',()=>pm.response.to.have.status(201));
+      pm.collectionVariables.set('solicitud_id',pm.response.json().id);
+    language: text/javascript
+order: 14000

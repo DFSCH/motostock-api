@@ -1,0 +1,27 @@
+$kind: http-request
+url: "{{base_url}}/repuestos/{{id}}"
+method: PUT
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{token}}
+body:
+  type: json
+  content: |-
+    {
+      "codigo": "PRUEBA-POSTMAN",
+      "nombre": "Repuesto editado",
+      "categoria": "Motor",
+      "marca": "NGK",
+      "modelo": "Universal",
+      "anos": "2026",
+      "descripcion": "Producto para probar CRUD.",
+      "precio": 85000,
+      "stock": 8,
+      "stock_minimo": 2,
+      "imagen": "assets/img/RP-008.jpeg"
+    }
+scripts:
+  - type: afterResponse
+    code: pm.test('HTTP 200',()=>pm.response.to.have.status(200));
+    language: text/javascript
+order: 9000

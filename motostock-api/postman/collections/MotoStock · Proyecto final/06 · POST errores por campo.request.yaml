@@ -1,0 +1,21 @@
+$kind: http-request
+url: "{{base_url}}/repuestos"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{token}}
+body:
+  type: json
+  content: |-
+    {
+      "nombre": "",
+      "precio": -1,
+      "stock": -2
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('HTTP 400',()=>pm.response.to.have.status(400));
+      pm.test('Errores individuales',()=>{ const e=pm.response.json().errors; pm.expect(e).to.have.property('nombre');pm.expect(e).to.have.property('precio');pm.expect(e).to.have.property('stock');});
+    language: text/javascript
+order: 6000
